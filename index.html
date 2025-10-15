@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบประวัติศาสตร์โลก | World History Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ddd;
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #b21f1f;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #1a2a6c;
+        }
+        
+        .instructions h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .instructions p {
+            margin-bottom: 10px;
+        }
+        
+        .quiz-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-5px);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #1a2a6c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        #submit-btn {
+            background-color: #b21f1f;
+            color: white;
+        }
+        
+        #submit-btn:hover {
+            background-color: #8a1919;
+            transform: scale(1.05);
+        }
+        
+        #reset-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        #reset-btn:hover {
+            background-color: #5a6268;
+            transform: scale(1.05);
+        }
+        
+        .result {
+            display: none;
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #b21f1f;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .answers-review {
+            margin-top: 30px;
+        }
+        
+        .answer-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #6c757d;
+        }
+        
+        .answer-item.correct {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .answer-item.incorrect {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        .answer-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .answer-user, .answer-correct {
+            margin-bottom: 5px;
+        }
+        
+        .answer-user {
+            color: #6c757d;
+        }
+        
+        .answer-correct {
+            color: #155724;
+            font-weight: 600;
+        }
+        
+        .answer-incorrect {
+            color: #721c24;
+            font-weight: 600;
+        }
+        
+        .language-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .lang-btn {
+            padding: 8px 16px;
+            margin: 0 5px;
+            background-color: #e9ecef;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background-color: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>แบบทดสอบประวัติศาสตร์โลก</h1>
+            <div class="subtitle">World History Quiz</div>
+        </header>
+        
+        <div class="language-toggle">
+            <button class="lang-btn active" id="thai-btn">ภาษาไทย</button>
+            <button class="lang-btn" id="english-btn">English</button>
+        </div>
+        
+        <div class="instructions">
+            <h3 data-th="คำแนะนำ" data-en="Instructions">คำแนะนำ</h3>
+            <p data-th="แบบทดสอบนี้ประกอบด้วยคำถาม 20 ข้อเกี่ยวกับประวัติศาสตร์โลก" data-en="This quiz contains 20 questions about world history.">แบบทดสอบนี้ประกอบด้วยคำถาม 20 ข้อเกี่ยวกับประวัติศาสตร์โลก</p>
+            <p data-th="เลือกคำตอบที่ถูกต้องที่สุดสำหรับแต่ละคำถาม" data-en="Select the most correct answer for each question.">เลือกคำตอบที่ถูกต้องที่สุดสำหรับแต่ละคำถาม</p>
+            <p data-th="เมื่อตอบครบทุกข้อแล้ว กดปุ่ม 'ส่งคำตอบ' เพื่อดูผลลัพธ์" data-en="After answering all questions, click 'Submit Answers' to see your results.">เมื่อตอบครบทุกข้อแล้ว กดปุ่ม 'ส่งคำตอบ' เพื่อดูผลลัพธ์</p>
+        </div>
+        
+        <div class="quiz-container" id="quiz">
+            <!-- คำถามจะถูกเพิ่มโดย JavaScript -->
+        </div>
+        
+        <div class="controls">
+            <button id="reset-btn" data-th="เริ่มใหม่" data-en="Reset">เริ่มใหม่</button>
+            <button id="submit-btn" data-th="ส่งคำตอบ" data-en="Submit Answers">ส่งคำตอบ</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h2 data-th="ผลลัพธ์แบบทดสอบ" data-en="Quiz Results">ผลลัพธ์แบบทดสอบ</h2>
+            <div class="score" id="score">0/20</div>
+            <div class="message" id="message"></div>
+            
+            <div class="answers-review" id="answers-review">
+                <!-- รีวิวคำตอบจะถูกเพิ่มโดย JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="retry-btn" data-th="ลองอีกครั้ง" data-en="Try Again">ลองอีกครั้ง</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลคำถาม (ภาษาไทยและภาษาอังกฤษ)
+        const questions = [
+            {
+                id: 1,
+                questionTh: "สงครามโลกครั้งที่หนึ่งเริ่มต้นขึ้นในปีใด?",
+                questionEn: "In which year did World War I begin?",
+                optionsTh: ["1914", "1918", "1939", "1945"],
+                optionsEn: ["1914", "1918", "1939", "1945"],
+                correctAnswer: 0,
+                explanationTh: "สงครามโลกครั้งที่หนึ่งเริ่มขึ้นในปี ค.ศ. 1914 หลังจากอาร์คดยุกฟรานซ์ แฟร์ดีนันด์แห่งออสเตรียถูกลอบสังหาร และสิ้นสุดลงในปี ค.ศ. 1918",
+                explanationEn: "World War I began in 1914 after the assassination of Archduke Franz Ferdinand of Austria and ended in 1918."
+            },
+            {
+                id: 2,
+                questionTh: "บุคคลใดเป็นผู้ค้นพบทวีปอเมริกา?",
+                questionEn: "Who discovered the American continent?",
+                optionsTh: ["เฟอร์ดินานด์ มาเจลลัน", "คริสโตเฟอร์ โคลัมบัส", "เจมส์ คุก", "วาสโก ดา กามา"],
+                optionsEn: ["Ferdinand Magellan", "Christopher Columbus", "James Cook", "Vasco da Gama"],
+                correctAnswer: 1,
+                explanationTh: "คริสโตเฟอร์ โคลัมบัส เป็นนักสำรวจชาวอิตาลีที่เดินทางมาถึงอเมริกาในปี ค.ศ. 1492 ภายใต้การสนับสนุนของสเปน โดยเขาคิดว่ามาถึงอินเดียแล้ว",
+                explanationEn: "Christopher Columbus was an Italian explorer who reached the Americas in 1492 under the sponsorship of Spain, believing he had reached India."
+            },
+            {
+                id: 3,
+                questionTh: "จักรวรรดิโรมันล่มสลายในปีใด?",
+                questionEn: "In which year did the Roman Empire fall?",
+                optionsTh: ["476 CE", "1066 CE", "1453 CE", "27 BCE"],
+                optionsEn: ["476 CE", "1066 CE", "1453 CE", "27 BCE"],
+                correctAnswer: 0,
+                explanationTh: "จักรวรรดิโรมันตะวันตกล่มสลายในปี ค.ศ. 476 เมื่อจักรพรรดิโรมุลุส เอากุสตุสถูกถอดถอน โดยทั่วไปถือเป็นการสิ้นสุดของจักรวรรดิโรมันโบราณ",
+                explanationEn: "The Western Roman Empire fell in 476 CE when Emperor Romulus Augustulus was deposed, generally marking the end of ancient Rome."
+            },
+            {
+                id: 4,
+                questionTh: "การปฏิวัติฝรั่งเศสเกิดขึ้นในปีใด?",
+                questionEn: "In which year did the French Revolution begin?",
+                optionsTh: ["1776", "1789", "1812", "1848"],
+                optionsEn: ["1776", "1789", "1812", "1848"],
+                correctAnswer: 1,
+                explanationTh: "การปฏิวัติฝรั่งเศสเริ่มขึ้นในปี ค.ศ. 1789 ด้วยการทลายคุกบัสตีย์ และสิ้นสุดลงในปี ค.ศ. 1799 เมื่อนโปเลียน โบนาปาร์ตยึดอำนาจ",
+                explanationEn: "The French Revolution began in 1789 with the Storming of the Bastille and ended in 1799 when Napoleon Bonaparte seized power."
+            },
+            {
+                id: 5,
+                questionTh: "บุคคลใดเป็นผู้ก่อตั้งศาสนาอิสลาม?",
+                questionEn: "Who founded Islam?",
+                optionsTh: ["อาบู บาการ์", "มูฮัมหมัด", "อาลี", "อุมัร"],
+                optionsEn: ["Abu Bakr", "Muhammad", "Ali", "Umar"],
+                correctAnswer: 1,
+                explanationTh: "นบีมูฮัมหมัดเป็นผู้ก่อตั้งศาสนาอิสลามในคริสต์ศตวรรษที่ 7 ที่เมืองเมกกะ (ในประเทศซาอุดีอาระเบียปัจจุบัน)",
+                explanationEn: "Prophet Muhammad founded Islam in the 7th century in Mecca (in present-day Saudi Arabia)."
+            },
+            {
+                id: 6,
+                questionTh: "กำแพงเบอร์ลินถูกรื้อถอนในปีใด?",
+                questionEn: "In which year was the Berlin Wall demolished?",
+                optionsTh: ["1985", "1989", "1991", "1995"],
+                optionsEn: ["1985", "1989", "1991", "1995"],
+                correctAnswer: 1,
+                explanationTh: "กำแพงเบอร์ลินเริ่มถูกรื้อถอนในวันที่ 9 พฤศจิกายน ค.ศ. 1989 ซึ่งเป็นสัญลักษณ์ของการสิ้นสุดสงครามเย็นและการรวมเยอรมนี",
+                explanationEn: "The Berlin Wall began to be demolished on November 9, 1989, symbolizing the end of the Cold War and German reunification."
+            },
+            {
+                id: 7,
+                questionTh: "บุคคลใดเป็นผู้เขียน 'คำประกาศอิสรภาพ' ของสหรัฐอเมริกา?",
+                questionEn: "Who wrote the United States Declaration of Independence?",
+                optionsTh: ["จอร์จ วอชิงตัน", "ทอมัส เจฟเฟอร์สัน", "เบนจามิน แฟรงคลิน", "จอห์น อดัมส์"],
+                optionsEn: ["George Washington", "Thomas Jefferson", "Benjamin Franklin", "John Adams"],
+                correctAnswer: 1,
+                explanationTh: "ทอมัส เจฟเฟอร์สันเป็นผู้เขียนคำประกาศอิสรภาพของสหรัฐอเมริกาในปี ค.ศ. 1776 โดยมีคณะกรรมการช่วยแก้ไข",
+                explanationEn: "Thomas Jefferson was the primary author of the United States Declaration of Independence in 1776, with a committee assisting in revisions."
+            },
+            {
+                id: 8,
+                questionTh: "สงครามเย็นสิ้นสุดลงเมื่อใด?",
+                questionEn: "When did the Cold War end?",
+                optionsTh: ["1985", "1989", "1991", "1995"],
+                optionsEn: ["1985", "1989", "1991", "1995"],
+                correctAnswer: 2,
+                explanationTh: "สงครามเย็นสิ้นสุดลงอย่างเป็นทางการในปี ค.ศ. 1991 เมื่อสหภาพโซเวียตล่มสลาย แม้ว่ากำแพงเบอร์ลินจะล้มลงในปี 1989 แล้วก็ตาม",
+                explanationEn: "The Cold War officially ended in 1991 with the dissolution of the Soviet Union, although the Berlin Wall fell in 1989."
+            },
+            {
+                id: 9,
+                questionTh: "บุคคลใดเป็นจักรพรรดิองค์แรกของจีน?",
+                questionEn: "Who was the first emperor of China?",
+                optionsTh: ["จักรพรรดิฮั่นเกาจู", "ฉินฉื่อหฺวังตี้", "จักรพรรดิถังไท่จง", "จักรพรรดิคังซี"],
+                optionsEn: ["Emperor Gaozu of Han", "Qin Shi Huang", "Emperor Taizong of Tang", "Emperor Kangxi"],
+                correctAnswer: 1,
+                explanationTh: "ฉินฉื่อหฺวังตี้เป็นจักรพรรดิองค์แรกที่รวมจีนเป็นหนึ่งเดียวและสถาปนาราชวงศ์ฉินในปี 221 ก่อนคริสตกาล",
+                explanationEn: "Qin Shi Huang was the first emperor to unify China and establish the Qin dynasty in 221 BCE."
+            },
+            {
+                id: 10,
+                questionTh: "การปฏิวัติอุตสาหกรรมเริ่มต้นขึ้นในประเทศใด?",
+                questionEn: "In which country did the Industrial Revolution begin?",
+                optionsTh: ["ฝรั่งเศส", "สหรัฐอเมริกา", "เยอรมนี", "อังกฤษ"],
+                optionsEn: ["France", "United States", "Germany", "England"],
+                correctAnswer: 3,
+                explanationTh: "การปฏิวัติอุตสาหกรรมเริ่มขึ้นในอังกฤษในช่วงคริสต์ศตวรรษที่ 18 ก่อนจะแพร่กระจายไปยังส่วนอื่นๆ ของโลก",
+                explanationEn: "The Industrial Revolution began in England during the 18th century before spreading to other parts of the world."
+            },
+            {
+                id: 11,
+                questionTh: "สงครามโลกครั้งที่สองสิ้นสุดลงในปีใด?",
+                questionEn: "In which year did World War II end?",
+                optionsTh: ["1943", "1945", "1947", "1950"],
+                optionsEn: ["1943", "1945", "1947", "1950"],
+                correctAnswer: 1,
+                explanationTh: "สงครามโลกครั้งที่สองสิ้นสุดลงในปี ค.ศ. 1945 โดยสงครามในยุโรปสิ้นสุดในเดือนพฤษภาคม และสงครามในแปซิฟิกสิ้นสุดในเดือนกันยายน",
+                explanationEn: "World War II ended in 1945, with the war in Europe ending in May and the war in the Pacific ending in September."
+            },
+            {
+                id: 12,
+                questionTh: "บุคคลใดเป็นผู้คิดค้นแท่นพิมพ์?",
+                questionEn: "Who invented the printing press?",
+                optionsTh: ["กาลิเลโอ กาลิเลอี", "โยฮันเนส กูเทนแบร์ก", "เลโอนาร์โด ดา วินชี", "ไอแซก นิวตัน"],
+                optionsEn: ["Galileo Galilei", "Johannes Gutenberg", "Leonardo da Vinci", "Isaac Newton"],
+                correctAnswer: 1,
+                explanationTh: "โยฮันเนส กูเทนแบร์กเป็นช่างทองชาวเยอรมันที่คิดค้นแท่นพิมพ์แบบเคลื่อนที่ได้ในคริสต์ศตวรรษที่ 15 ซึ่งปฏิวัติการเผยแพร่ข้อมูล",
+                explanationEn: "Johannes Gutenberg was a German goldsmith who invented the movable-type printing press in the 15th century, revolutionizing information dissemination."
+            },
+            {
+                id: 13,
+                questionTh: "จักรวรรดิออตโตมันล่มสลายในปีใด?",
+                questionEn: "In which year did the Ottoman Empire collapse?",
+                optionsTh: ["1900", "1918", "1923", "1939"],
+                optionsEn: ["1900", "1918", "1923", "1939"],
+                correctAnswer: 2,
+                explanationTh: "จักรวรรดิออตโตมันล่มสลายอย่างเป็นทางการในปี ค.ศ. 1923 หลังสงครามประกาศอิสรภาพตุรกี และสาธารณรัฐตุรกีถูกสถาปนาขึ้น",
+                explanationEn: "The Ottoman Empire officially collapsed in 1923 after the Turkish War of Independence, and the Republic of Turkey was established."
+            },
+            {
+                id: 14,
+                questionTh: "บุคคลใดเป็นผู้นำการปฏิวัติรัสเซียในปี 1917?",
+                questionEn: "Who led the Russian Revolution in 1917?",
+                optionsTh: ["โจเซฟ สตาลิน", "วลาดิมีร์ เลนิน", "เลออน ทรอตสกี", "นิโคลัสที่ 2"],
+                optionsEn: ["Joseph Stalin", "Vladimir Lenin", "Leon Trotsky", "Nicholas II"],
+                correctAnswer: 1,
+                explanationTh: "วลาดิมีร์ เลนินเป็นผู้นำพรรคบอลเชวิคและเป็นบุคคลสำคัญในการปฏิวัติรัสเซียปี 1917 ที่ล้มล้างรัฐบาลชั่วคราว",
+                explanationEn: "Vladimir Lenin led the Bolshevik Party and was a key figure in the 1917 Russian Revolution that overthrew the provisional government."
+            },
+            {
+                id: 15,
+                questionTh: "สงครามเวียดนามสิ้นสุดลงในปีใด?",
+                questionEn: "In which year did the Vietnam War end?",
+                optionsTh: ["1973", "1975", "1977", "1980"],
+                optionsEn: ["1973", "1975", "1977", "1980"],
+                correctAnswer: 1,
+                explanationTh: "สงครามเวียดนามสิ้นสุดลงในปี ค.ศ. 1975 เมื่อเวียดนามเหนือยึดไซ่ง่อนได้สำเร็จ และประเทศเวียดนามรวมเป็นหนึ่งเดียว",
+                explanationEn: "The Vietnam War ended in 1975 when North Vietnam successfully captured Saigon, leading to the reunification of Vietnam."
+            },
+            {
+                id: 16,
+                questionTh: "บุคคลใดเป็นผู้ก่อตั้งอาณาจักรมองโกล?",
+                questionEn: "Who founded the Mongol Empire?",
+                optionsTh: ["กุบไล ข่าน", "เจงกีส ข่าน", "อัตติลา", "ติมูร์"],
+                optionsEn: ["Kublai Khan", "Genghis Khan", "Attila", "Tamerlane"],
+                correctAnswer: 1,
+                explanationTh: "เจงกีส ข่านเป็นผู้รวมชนเผ่ามองโกลและก่อตั้งอาณาจักรมองโกลในต้นคริสต์ศตวรรษที่ 13 ซึ่งกลายเป็นอาณาจักรที่ใหญ่ที่สุดในประวัติศาสตร์",
+                explanationEn: "Genghis Khan united the Mongol tribes and founded the Mongol Empire in the early 13th century, which became the largest contiguous empire in history."
+            },
+            {
+                id: 17,
+                questionTh: "การล่มสลายของกำแพงเบอร์ลินเป็นสัญลักษณ์ของอะไร?",
+                questionEn: "What did the fall of the Berlin Wall symbolize?",
+                optionsTh: ["การเริ่มต้นของสงครามเย็น", "การสิ้นสุดของสงครามเย็น", "การรวมตัวของเยอรมนีตะวันออกและตะวันตก", "การสิ้นสุดของสงครามโลกครั้งที่สอง"],
+                optionsEn: ["The beginning of the Cold War", "The end of the Cold War", "The reunification of East and West Germany", "The end of World War II"],
+                correctAnswer: 2,
+                explanationTh: "การล่มสลายของกำแพงเบอร์ลินในปี 1989 เป็นสัญลักษณ์ของการสิ้นสุดการแบ่งแยกระหว่างเยอรมนีตะวันออกและตะวันตก และนำไปสู่การรวมประเทศในปี 1990",
+                explanationEn: "The fall of the Berlin Wall in 1989 symbolized the end of the division between East and West Germany and led to German reunification in 1990."
+            },
+            {
+                id: 18,
+                questionTh: "บุคคลใดเป็นผู้ค้นพบแรงโน้มถ่วง?",
+                questionEn: "Who discovered gravity?",
+                optionsTh: ["อัลเบิร์ต ไอน์สไตน์", "กาลิเลโอ กาลิเลอี", "ไอแซก นิวตัน", "นิโคลัส โคเปอร์นิคัส"],
+                optionsEn: ["Albert Einstein", "Galileo Galilei", "Isaac Newton", "Nicolaus Copernicus"],
+                correctAnswer: 2,
+                explanationTh: "ไอแซก นิวตันเป็นผู้เสนอทฤษฎีแรงโน้มถ่วงหลังจากสังเกตการตกของแอปเปิล ในคริสต์ศตวรรษที่ 17",
+                explanationEn: "Isaac Newton formulated the theory of gravity after observing an apple fall, in the 17th century."
+            },
+            {
+                id: 19,
+                questionTh: "สงครามกลางเมืองอเมริกาเกิดขึ้นระหว่างปีใด?",
+                questionEn: "When did the American Civil War take place?",
+                optionsTh: ["1775-1783", "1812-1815", "1861-1865", "1898-1902"],
+                optionsEn: ["1775-1783", "1812-1815", "1861-1865", "1898-1902"],
+                correctAnswer: 2,
+                explanationTh: "สงครามกลางเมืองอเมริกาเกิดขึ้นระหว่างปี ค.ศ. 1861-1865 ระหว่างสหรัฐอเมริกา (สหภาพ) และรัฐภาคี (สมาพันธรัฐ) ที่แยกตัวออกไป",
+                explanationEn: "The American Civil War took place from 1861 to 1865 between the United States (the Union) and the seceding Confederate States."
+            },
+            {
+                id: 20,
+                questionTh: "บุคคลใดเป็นผู้คิดค้นโทรศัพท์?",
+                questionEn: "Who invented the telephone?",
+                optionsTh: ["โทมัส เอดิสัน", "อเล็กซานเดอร์ เกรแฮม เบลล์", "นีโคลา เทสลา", "กุกลีเอลโม มาร์โคนี"],
+                optionsEn: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Guglielmo Marconi"],
+                correctAnswer: 1,
+                explanationTh: "อเล็กซานเดอร์ เกรแฮม เบลล์เป็นผู้ได้รับสิทธิบัตรโทรศัพท์ในปี ค.ศ. 1876 และถือเป็นผู้ประดิษฐ์โทรศัพท์คนแรก",
+                explanationEn: "Alexander Graham Bell was granted the patent for the telephone in 1876 and is credited as its primary inventor."
+            }
+        ];
+
+        // ตัวแปรสำหรับเก็บสถานะปัจจุบัน
+        let currentLanguage = 'th';
+        let userAnswers = Array(questions.length).fill(null);
+
+        // ฟังก์ชันสำหรับเปลี่ยนภาษา
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // อัพเดตปุ่มภาษา
+            document.getElementById('thai-btn').classList.toggle('active', lang === 'th');
+            document.getElementById('english-btn').classList.toggle('active', lang === 'en');
+            
+            // อัพเดตข้อความทั้งหมดที่มี data attribute
+            document.querySelectorAll('[data-th]').forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+            
+            // อัพเดตคำถามและตัวเลือก
+            renderQuestions();
+            
+            // อัพเดตรีวิวคำตอบหากแสดงอยู่
+            if (document.getElementById('result').style.display === 'block') {
+                renderAnswersReview();
+            }
+        }
+
+        // ฟังก์ชันสำหรับแสดงคำถาม
+        function renderQuestions() {
+            const quizContainer = document.getElementById('quiz');
+            quizContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                const questionText = currentLanguage === 'th' ? question.questionTh : question.questionEn;
+                const options = currentLanguage === 'th' ? question.optionsTh : question.optionsEn;
+                
+                questionElement.innerHTML = `
+                    <div class="question-text">
+                        <span class="question-number">${index + 1}</span>
+                        ${questionText}
+                    </div>
+                    <div class="options">
+                        ${options.map((option, optionIndex) => `
+                            <div class="option ${userAnswers[index] === optionIndex ? 'selected' : ''}" 
+                                 data-question="${index}" data-option="${optionIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                quizContainer.appendChild(questionElement);
+            });
+            
+            // เพิ่ม event listener ให้กับตัวเลือก
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // ลบการเลือกเดิมในคำถามนี้
+                    document.querySelectorAll(`.option[data-question="${questionIndex}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // เลือกตัวเลือกใหม่
+                    this.classList.add('selected');
+                    userAnswers[questionAnswers] = optionIndex;
+                });
+            });
+        }
+
+        // ฟังก์ชันสำหรับคำนวณคะแนน
+        function calculateScore() {
+            let score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    score++;
+                }
+            });
+            return score;
+        }
+
+        // ฟังก์ชันสำหรับแสดงรีวิวคำตอบ
+        function renderAnswersReview() {
+            const answersReview = document.getElementById('answers-review');
+            answersReview.innerHTML = '<h3>' + (currentLanguage === 'th' ? 'รีวิวคำตอบ' : 'Answers Review') + '</h3>';
+            
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correctAnswer;
+                
+                const questionText = currentLanguage === 'th' ? question.questionTh : question.questionEn;
+                const userAnswerText = userAnswer !== null 
+                    ? (currentLanguage === 'th' ? question.optionsTh[userAnswer] : question.optionsEn[userAnswer])
+                    : (currentLanguage === 'th' ? 'ไม่ได้ตอบ' : 'Not answered');
+                const correctAnswerText = currentLanguage === 'th' 
+                    ? question.optionsTh[question.correctAnswer] 
+                    : question.optionsEn[question.correctAnswer];
+                const explanation = currentLanguage === 'th' ? question.explanationTh : question.explanationEn;
+                
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-question">${index + 1}. ${questionText}</div>
+                    <div class="answer-user ${isCorrect ? 'answer-correct' : 'answer-incorrect'}">
+                        ${currentLanguage === 'th' ? 'คำตอบของคุณ: ' : 'Your answer: '}${userAnswerText}
+                    </div>
+                    ${!isCorrect ? `
+                        <div class="answer-correct">
+                            ${currentLanguage === 'th' ? 'คำตอบที่ถูกต้อง: ' : 'Correct answer: '}${correctAnswerText}
+                        </div>
+                    ` : ''}
+                    <div style="margin-top: 8px; font-size: 0.9em; color: #555;">
+                        ${explanation}
+                    </div>
+                `;
+                
+                answersReview.appendChild(answerItem);
+            });
+        }
+
+        // ฟังก์ชันสำหรับแสดงผลลัพธ์
+        function showResults() {
+            const score = calculateScore();
+            const scoreElement = document.getElementById('score');
+            const messageElement = document.getElementById('message');
+            const resultElement = document.getElementById('result');
+            
+            scoreElement.textContent = `${score}/${questions.length}`;
+            
+            // ข้อความตามคะแนน
+            let message = '';
+            if (score === questions.length) {
+                message = currentLanguage === 'th' 
+                    ? 'ยอดเยี่ยม! คุณเป็นผู้เชี่ยวชาญด้านประวัติศาสตร์โลก!' 
+                    : 'Excellent! You are a world history expert!';
+            } else if (score >= questions.length * 0.7) {
+                message = currentLanguage === 'th' 
+                    ? 'ดีมาก! คุณมีความรู้ด้านประวัติศาสตร์โลกเป็นอย่างดี' 
+                    : 'Very good! You have good knowledge of world history';
+            } else if (score >= questions.length * 0.5) {
+                message = currentLanguage === 'th' 
+                    ? 'ไม่เลว! แต่คุณยังสามารถเรียนรู้เพิ่มเติมได้' 
+                    : 'Not bad! But you can still learn more';
+            } else {
+                message = currentLanguage === 'th' 
+                    ? 'พยายามอีกนิด! ลองศึกษาประวัติศาสตร์เพิ่มเติมดู' 
+                    : 'Keep trying! Try studying more history';
+            }
+            
+            messageElement.textContent = message;
+            
+            // แสดงรีวิวคำตอบ
+            renderAnswersReview();
+            
+            resultElement.style.display = 'block';
+            
+            // เลื่อนไปที่ผลลัพธ์
+            resultElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ฟังก์ชันสำหรับรีเซ็ตแบบทดสอบ
+        function resetQuiz() {
+            userAnswers = Array(questions.length).fill(null);
+            renderQuestions();
+            document.getElementById('result').style.display = 'none';
+        }
+
+        // กำหนด event listeners เมื่อโหลดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', function() {
+            // เรนเดอร์คำถามครั้งแรก
+            renderQuestions();
+            
+            // ปุ่มภาษา
+            document.getElementById('thai-btn').addEventListener('click', () => changeLanguage('th'));
+            document.getElementById('english-btn').addEventListener('click', () => changeLanguage('en'));
+            
+            // ปุ่มส่งคำตอบ
+            document.getElementById('submit-btn').addEventListener('click', showResults);
+            
+            // ปุ่มรีเซ็ต
+            document.getElementById('reset-btn').addEventListener('click', resetQuiz);
+            
+            // ปุ่มลองอีกครั้ง
+            document.getElementById('retry-btn').addEventListener('click', resetQuiz);
+        });
+    </script>
+</body>
+</html>
